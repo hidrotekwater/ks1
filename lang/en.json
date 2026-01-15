@@ -1,0 +1,113 @@
+{
+    "lang": "en",
+    "lang_name": "English",
+    "nav": {
+        "home": "HOME",
+        "kosher_certificate": "KOSHER CERTIFICATE",
+        "contact": "CONTACT",
+        "apply": "APPLY",
+        "certificate_tracking": "CERTIFICATE SEARCH"
+    },
+    "hero": {
+        "title": "TRUSTED",
+        "title_span": "Kosher Certification",
+        "subtitle": "Leading Kosher certification organization",
+        "btn_apply": "GET A QUOTE",
+        "btn_how": "HOW IT WORKS?"
+    },
+    "features": {
+        "title": "Our Services",
+        "subtitle": "Why choose us?",
+        "expert_audit": "Expert Audit",
+        "expert_audit_text": "We provide reliable kosher certification services with our expert and experienced auditors.",
+        "global_validity": "Global Validity",
+        "global_validity_text": "Our certificates comply with international standards and are valid worldwide.",
+        "fast_process": "Fast Process",
+        "fast_process_text": "We provide fast and effective certification service with our optimized processes."
+    },
+    "stats": {
+        "certified_products": "Certified Products",
+        "happy_customers": "Happy Customers",
+        "valid_countries": "Countries Valid",
+        "years_experience": "Years Experience"
+    },
+    "why": {
+        "title": "Why Choose Us?",
+        "subtitle": "We are here to provide you with the best service in your certification process",
+        "reliability": "Reliability",
+        "reliability_text": "We provide transparent and reliable certification processes at international standards.",
+        "global_recognition": "Global Recognition",
+        "global_recognition_text": "Our certificates are accepted worldwide and open your products to global markets.",
+        "fast_process": "Fast Process",
+        "fast_process_text": "Thanks to our optimized processes, you can get your certificate in the shortest time.",
+        "support_247": "24/7 Support",
+        "support_247_text": "Our expert team is always by your side for all your questions and ready to support."
+    },
+    "process": {
+        "title": "Kosher Certification Process",
+        "subtitle": "Get your Kosher certificate quickly with our simple and transparent processes",
+        "step1_title": "Application & Review",
+        "step1_text": "Fill out the online application form. Our expert team will review your application and contact you.",
+        "step2_title": "Audit & Control",
+        "step2_text": "Our expert auditors visit your facilities on-site and perform detailed inspection.",
+        "step3_title": "Certificate Approval",
+        "step3_text": "When all criteria are met, your Kosher certificate is approved and delivered to you."
+    },
+    "form": {
+        "title": "Application Form",
+        "company_name": "Company Name",
+        "contact_name": "Contact Person",
+        "phone": "Phone",
+        "email": "Email",
+        "product_group": "Product Group",
+        "select": "Select",
+        "food": "Food Products",
+        "beverage": "Beverages",
+        "dairy": "Dairy Products",
+        "meat": "Meat Products",
+        "grain": "Grain Products",
+        "other": "Other",
+        "submit": "Submit"
+    },
+    "faq": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Answers to your questions",
+        "q1": "What is Kosher certification?",
+        "a1": "Kosher certification is an internationally valid certificate that certifies that food products are produced in accordance with Jewish religious rules (Kashrut).",
+        "q2": "How long does it take to get Kosher certification?",
+        "a2": "Our application process takes an average of 2-4 weeks. Duration may vary according to the size of the production facility and product variety.",
+        "q3": "Which products can get Kosher certification?",
+        "a3": "Food, beverages, dairy products, grain products, meat products and products in many different categories can get Kosher certification."
+    },
+    "testimonials": {
+        "title": "Customer Testimonials",
+        "subtitle": "Experiences of our successful business partners"
+    },
+    "partners": {
+        "title": "Trusted Brands"
+    },
+    "cta": {
+        "title": "Get Your Kosher Certificate Today",
+        "text": "Take your products to global markets. Our expert team is by your side in the certification process.",
+        "btn": "Apply Now"
+    },
+    "blog": {
+        "title": "Our Blog",
+        "subtitle": "Latest information and articles about Kosher",
+        "view_all": "View All Posts"
+    },
+    "footer": {
+        "description": "We provide reliable Kosher certification services at international standards. Take your products to global markets.",
+        "quick_links": "Quick Links",
+        "services": "Services",
+        "contact": "Contact",
+        "copyright": "© 2025 Kosher Certification. All rights reserved."
+    },
+    "whatsapp": {
+        "support": "Live Support",
+        "response_time": "Usually responds within minutes",
+        "hello": "Hello! 👋",
+        "how_help": "How can we help you?",
+        "start_chat": "Start Chat"
+    }
+}

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Ayarları - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item active">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Site Ayarları</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/" target="_blank" class="topbar-btn" title="Siteyi Görüntüle">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="alert-container"></div>
+
+                <form id="settings-form">
+                    <!-- Tema Seçimi -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-palette"></i> Tema Seçimi</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="form-help" style="margin-bottom: 20px;">Ana sayfa için kullanılacak temayı seçin.
+                            </p>
+                            <div class="theme-selector">
+                                <label class="theme-option">
+                                    <input type="radio" name="site_theme" value="classic" checked>
+                                    <div class="theme-preview theme-preview-classic">
+                                        <div class="theme-header"></div>
+                                        <div class="theme-hero"></div>
+                                        <div class="theme-content">
+                                            <div class="theme-card"></div>
+                                            <div class="theme-card"></div>
+                                            <div class="theme-card"></div>
+                                        </div>
+                                    </div>
+                                    <span class="theme-name">KOSHER Blue</span>
+                                    <span class="theme-desc">Mavi kurumsal tasarım</span>
+                                </label>
+
+                                <label class="theme-option">
+                                    <input type="radio" name="site_theme" value="modern">
+                                    <div class="theme-preview theme-preview-modern">
+                                        <div class="theme-header"></div>
+                                        <div class="theme-hero"></div>
+                                        <div class="theme-content">
+                                            <div class="theme-card"></div>
+                                            <div class="theme-card"></div>
+                                            <div class="theme-card"></div>
+                                        </div>
+                                    </div>
+                                    <span class="theme-name">Global KOSHER</span>
+                                    <span class="theme-desc">Kırmızı premium tasarım</span>
+                                </label>
+
+                                <label class="theme-option">
+                                    <input type="radio" name="site_theme" value="elegant">
+                                    <div class="theme-preview theme-preview-elegant">
+                                        <div class="theme-header"></div>
+                                        <div class="theme-hero"></div>
+                                        <div class="theme-content">
+                                            <div class="theme-card"></div>
+                                            <div class="theme-card"></div>
+                                            <div class="theme-card"></div>
+                                        </div>
+                                    </div>
+                                    <span class="theme-name">KosherCert</span>
+                                    <span class="theme-desc">Yeşil profesyonel tasarım</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Genel Ayarlar -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-globe"></i> Genel Ayarlar</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Site Adı</label>
+                                    <input type="text" name="site_name" class="form-input"
+                                        placeholder="Kosher Certification">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Site Açıklaması</label>
+                                    <input type="text" name="site_description" class="form-input"
+                                        placeholder="Güvenilir Kosher Belgelendirme">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Logo URL</label>
+                                    <input type="text" name="logo" class="form-input" placeholder="/images/logo.png">
+                                    <p class="form-help">Logo dosyası URL'si veya yolu</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Favicon URL</label>
+                                    <input type="text" name="favicon" class="form-input"
+                                        placeholder="/images/favicon.png">
+                                    <p class="form-help">Favicon dosyası URL'si veya yolu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- İletişim Bilgileri -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-address-card"></i> İletişim Bilgileri</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">E-posta Adresi</label>
+                                    <input type="email" name="contact_email" class="form-input"
+                                        placeholder="info@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Telefon</label>
+                                    <input type="text" name="contact_phone" class="form-input"
+                                        placeholder="+90 (212) 000 00 00">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Adres</label>
+                                <input type="text" name="contact_address" class="form-input"
+                                    placeholder="İstanbul, Türkiye">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">WhatsApp Numarası</label>
+                                <input type="text" name="whatsapp_number" class="form-input"
+                                    placeholder="+902120000000">
+                                <p class="form-help">Ülke kodu ile birlikte (örn: +902125551234)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sosyal Medya -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-share-alt"></i> Sosyal Medya</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fab fa-facebook"></i> Facebook</label>
+                                    <input type="url" name="facebook_url" class="form-input"
+                                        placeholder="https://facebook.com/...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fab fa-twitter"></i> Twitter</label>
+                                    <input type="url" name="twitter_url" class="form-input"
+                                        placeholder="https://twitter.com/...">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fab fa-instagram"></i> Instagram</label>
+                                    <input type="url" name="instagram_url" class="form-input"
+                                        placeholder="https://instagram.com/...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fab fa-linkedin"></i> LinkedIn</label>
+                                    <input type="url" name="linkedin_url" class="form-input"
+                                        placeholder="https://linkedin.com/...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Header Ayarları -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-heading"></i> Header Ayarları</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="form-help" style="margin-bottom: 15px;">Header menü öğelerini düzenleyin. Her
+                                satır: Menü Adı | Link şeklinde olmalıdır.</p>
+                            <div class="form-group">
+                                <label class="form-label">Menü Öğeleri</label>
+                                <textarea name="header_menu" class="form-input" rows="5"
+                                    placeholder="ANA SAYFA | /&#10;KOSHER BELGESİ | #hizmetler&#10;İLETİŞİM | #iletisim&#10;BAŞVUR | #basvuru&#10;BELGE TAKİP | /verify.html"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Ayarları -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-shoe-prints"></i> Footer Ayarları</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Footer Açıklama Metni</label>
+                                <textarea name="footer_description" class="form-input" rows="3"
+                                    placeholder="Güvenilir ve uluslararası standartlarda Kosher belgelendirme hizmetleri sunuyoruz."></textarea>
+                            </div>
+
+                            <p class="form-help" style="margin: 15px 0;">Hızlı Linkler (Her satır: Link Adı | URL)</p>
+                            <div class="form-group">
+                                <label class="form-label">Hızlı Linkler</label>
+                                <textarea name="footer_quick_links" class="form-input" rows="4"
+                                    placeholder="Ana Sayfa | /&#10;Hizmetlerimiz | #hizmetler&#10;Süreç | #surec&#10;S.S.S. | #sss"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Hizmetler Linkleri</label>
+                                <textarea name="footer_services_links" class="form-input" rows="4"
+                                    placeholder="Kosher Sertifikası | #&#10;Danışmanlık | #&#10;Denetim | #&#10;Eğitim | #"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Copyright Metni</label>
+                                <input type="text" name="footer_copyright" class="form-input"
+                                    placeholder="© 2025 Kosher Certification. Tüm hakları saklıdır.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="save-btn">
+                        <i class="fas fa-save"></i> Kaydet
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSettings();
+
+            document.getElementById('settings-form').addEventListener('submit', saveSettings);
+        });
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('/api/admin/settings');
+                if (!response.ok) throw new Error('Failed to load settings');
+
+                const settings = await response.json();
+
+                // Populate form
+                Object.keys(settings).forEach(key => {
+                    const input = document.querySelector(`[name="${key}"]`);
+                    if (input) {
+                        input.value = settings[key] || '';
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading settings:', error);
+                showAlert('error', 'Ayarlar yüklenirken hata oluştu');
+            }
+        }
+
+        async function saveSettings(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('save-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Kaydediliyor...';
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/api/admin/settings', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) throw new Error('Failed to save settings');
+
+                showAlert('success', 'Ayarlar başarıyla kaydedildi!');
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                showAlert('error', 'Ayarlar kaydedilirken hata oluştu');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Kaydet';
+            }
+        }
+    </script>
+</body>
+
+</html>

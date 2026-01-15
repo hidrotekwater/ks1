@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Başvurular - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item active">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Başvurular</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/" target="_blank" class="topbar-btn" title="Siteyi Görüntüle">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="alert-container"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Tüm Başvurular</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Firma</th>
+                                        <th>Yetkili</th>
+                                        <th>Telefon</th>
+                                        <th>E-posta</th>
+                                        <th>Ürün Grubu</th>
+                                        <th>Tarih</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="submissions-table">
+                                    <tr>
+                                        <td colspan="8" class="text-center text-muted">Yükleniyor...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Başvuru Detayları</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-content">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSubmissions();
+        });
+
+        async function loadSubmissions() {
+            try {
+                const response = await fetch('/api/admin/submissions');
+                if (!response.ok) throw new Error('Failed to load');
+
+                const submissions = await response.json();
+                const tbody = document.getElementById('submissions-table');
+
+                if (submissions.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">Henüz başvuru yok</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = submissions.map(sub => `
+                    <tr>
+                        <td>${sub.company_name}</td>
+                        <td>${sub.contact_name}</td>
+                        <td>${sub.phone}</td>
+                        <td>${sub.email}</td>
+                        <td>${sub.product_group}</td>
+                        <td>${formatDate(sub.created_at)}</td>
+                        <td>
+                            <span class="status-badge ${sub.is_read ? 'status-read' : 'status-unread'}">
+                                ${sub.is_read ? 'Okundu' : 'Yeni'}
+                            </span>
+                        </td>
+                        <td class="table-actions">
+                            <button class="table-btn table-btn-edit" onclick="viewSubmission(${sub.id})">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="table-btn table-btn-delete" onclick="deleteSubmission(${sub.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                showAlert('error', 'Başvurular yüklenirken hata oluştu');
+            }
+        }
+
+        async function viewSubmission(id) {
+            try {
+                const response = await fetch('/api/admin/submissions');
+                const submissions = await response.json();
+                const sub = submissions.find(s => s.id === id);
+
+                if (!sub) return;
+
+                // Mark as read
+                await fetch(`/api/admin/submissions/${id}/read`, { method: 'PUT' });
+
+                document.getElementById('modal-content').innerHTML = `
+                    <p><strong>Firma Adı:</strong> ${sub.company_name}</p>
+                    <p><strong>Yetkili:</strong> ${sub.contact_name}</p>
+                    <p><strong>Telefon:</strong> ${sub.phone}</p>
+                    <p><strong>E-posta:</strong> <a href="mailto:${sub.email}">${sub.email}</a></p>
+                    <p><strong>Ürün Grubu:</strong> ${sub.product_group}</p>
+                    <p><strong>Tarih:</strong> ${formatDate(sub.created_at)}</p>
+                    ${sub.message ? `<p><strong>Mesaj:</strong> ${sub.message}</p>` : ''}
+                `;
+
+                document.getElementById('detail-modal').classList.add('active');
+                loadSubmissions(); // Refresh list
+                loadUnreadCount();
+            } catch (error) {
+                showAlert('error', 'Başvuru yüklenemedi');
+            }
+        }
+
+        async function deleteSubmission(id) {
+            if (!confirmDelete('Bu başvuruyu silmek istediğinizden emin misiniz?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/submissions/${id}`, { method: 'DELETE' });
+                if (!response.ok) throw new Error('Failed to delete');
+
+                showAlert('success', 'Başvuru silindi');
+                loadSubmissions();
+                loadUnreadCount();
+            } catch (error) {
+                showAlert('error', 'Silme hatası');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

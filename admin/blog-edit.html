@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Yazısı Düzenle - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item active">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title" id="page-title">Yeni Blog Yazısı</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/admin/blog-list.html" class="btn btn-secondary" style="padding: 8px 16px;">
+                        <i class="fas fa-arrow-left"></i> Geri
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="alert-container"></div>
+
+                <form id="post-form">
+                    <input type="hidden" id="post-id" name="id">
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                        <!-- Main Content -->
+                        <div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">İçerik</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label class="form-label">Başlık *</label>
+                                        <input type="text" id="title" name="title" class="form-input" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">URL Slug *</label>
+                                        <input type="text" id="slug" name="slug" class="form-input" required>
+                                        <p class="form-help">URL'de görünecek kısım (örn: kosher-nedir)</p>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Kısa Açıklama</label>
+                                        <textarea id="excerpt" name="excerpt" class="form-textarea" rows="3"></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">İçerik *</label>
+                                        <div class="editor-toolbar">
+                                            <button type="button" class="editor-btn" onclick="formatText('bold')"><i
+                                                    class="fas fa-bold"></i></button>
+                                            <button type="button" class="editor-btn" onclick="formatText('italic')"><i
+                                                    class="fas fa-italic"></i></button>
+                                            <button type="button" class="editor-btn"
+                                                onclick="formatText('underline')"><i
+                                                    class="fas fa-underline"></i></button>
+                                            <button type="button" class="editor-btn"
+                                                onclick="formatText('insertUnorderedList')"><i
+                                                    class="fas fa-list-ul"></i></button>
+                                            <button type="button" class="editor-btn"
+                                                onclick="formatText('insertOrderedList')"><i
+                                                    class="fas fa-list-ol"></i></button>
+                                            <button type="button" class="editor-btn" onclick="insertHeading()"><i
+                                                    class="fas fa-heading"></i></button>
+                                            <button type="button" class="editor-btn" onclick="insertLink()"><i
+                                                    class="fas fa-link"></i></button>
+                                        </div>
+                                        <div id="content-editor" class="editor-content" contenteditable="true"></div>
+                                        <input type="hidden" id="content" name="content">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div>
+                            <!-- Publish -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Yayınla</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label class="form-label">Durum</label>
+                                        <select id="status" name="status" class="form-select">
+                                            <option value="draft">Taslak</option>
+                                            <option value="published">Yayında</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block" id="save-btn">
+                                        <i class="fas fa-save"></i> Kaydet
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Featured Image -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Öne Çıkan Görsel</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="image-upload" id="image-upload"
+                                        onclick="document.getElementById('image-file').click()">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p class="image-upload-text">Görsel yüklemek için tıklayın</p>
+                                    </div>
+                                    <input type="file" id="image-file" accept="image/*" style="display: none;">
+                                    <input type="hidden" id="featured_image" name="featured_image">
+                                    <div class="image-preview" id="image-preview" style="display: none;">
+                                        <img id="preview-img" src="" alt="Önizleme">
+                                        <button type="button" class="btn btn-danger btn-block mt-1"
+                                            onclick="removeImage()" style="padding: 8px;">
+                                            <i class="fas fa-trash"></i> Kaldır
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SEO -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">SEO Ayarları</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label class="form-label">Meta Başlık</label>
+                                        <input type="text" id="meta_title" name="meta_title" class="form-input"
+                                            maxlength="60">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Meta Açıklama</label>
+                                        <textarea id="meta_description" name="meta_description" class="form-textarea"
+                                            rows="2" maxlength="160"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Anahtar Kelimeler</label>
+                                        <input type="text" id="meta_keywords" name="meta_keywords" class="form-input">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        let postId = null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check if editing
+            const params = new URLSearchParams(window.location.search);
+            postId = params.get('id');
+
+            if (postId) {
+                loadPost(postId);
+                document.getElementById('page-title').textContent = 'Yazı Düzenle';
+            }
+
+            // Auto-generate slug from title
+            document.getElementById('title').addEventListener('input', function (e) {
+                if (!postId) {
+                    document.getElementById('slug').value = generateSlug(e.target.value);
+                }
+            });
+
+            // Image upload
+            document.getElementById('image-file').addEventListener('change', handleImageUpload);
+
+            // Form submit
+            document.getElementById('post-form').addEventListener('submit', savePost);
+        });
+
+        async function loadPost(id) {
+            try {
+                const response = await fetch(`/api/admin/blog/${id}`);
+                if (!response.ok) throw new Error('Post not found');
+
+                const post = await response.json();
+
+                document.getElementById('post-id').value = post.id;
+                document.getElementById('title').value = post.title;
+                document.getElementById('slug').value = post.slug;
+                document.getElementById('excerpt').value = post.excerpt || '';
+                document.getElementById('content-editor').innerHTML = post.content || '';
+                document.getElementById('status').value = post.status;
+                document.getElementById('meta_title').value = post.meta_title || '';
+                document.getElementById('meta_description').value = post.meta_description || '';
+                document.getElementById('meta_keywords').value = post.meta_keywords || '';
+
+                if (post.featured_image) {
+                    document.getElementById('featured_image').value = post.featured_image;
+                    document.getElementById('preview-img').src = post.featured_image;
+                    document.getElementById('image-preview').style.display = 'block';
+                    document.getElementById('image-upload').style.display = 'none';
+                }
+            } catch (error) {
+                showAlert('error', 'Yazı yüklenemedi');
+            }
+        }
+
+        async function savePost(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('save-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Kaydediliyor...';
+
+            // Get content from editor
+            document.getElementById('content').value = document.getElementById('content-editor').innerHTML;
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            delete data.id; // Remove id from data
+
+            try {
+                let response;
+                if (postId) {
+                    response = await fetch(`/api/admin/blog/${postId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                } else {
+                    response = await fetch('/api/admin/blog', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                }
+
+                if (!response.ok) throw new Error('Failed to save');
+
+                const result = await response.json();
+
+                showAlert('success', 'Yazı başarıyla kaydedildi!');
+
+                if (!postId && result.id) {
+                    // Redirect to edit page for new post
+                    setTimeout(() => {
+                        window.location.href = `/admin/blog-edit.html?id=${result.id}`;
+                    }, 1000);
+                }
+            } catch (error) {
+                showAlert('error', 'Kaydetme hatası');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Kaydet';
+            }
+        }
+
+        async function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            try {
+                const url = await uploadImage(file);
+                document.getElementById('featured_image').value = url;
+                document.getElementById('preview-img').src = url;
+                document.getElementById('image-preview').style.display = 'block';
+                document.getElementById('image-upload').style.display = 'none';
+            } catch (error) {
+                showAlert('error', 'Görsel yüklenemedi');
+            }
+        }
+
+        function removeImage() {
+            document.getElementById('featured_image').value = '';
+            document.getElementById('image-file').value = '';
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('image-upload').style.display = 'block';
+        }
+
+        // Editor functions
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            document.getElementById('content-editor').focus();
+        }
+
+        function insertHeading() {
+            document.execCommand('formatBlock', false, 'h3');
+        }
+
+        function insertLink() {
+            const url = prompt('Link URL:');
+            if (url) {
+                document.execCommand('createLink', false, url);
+            }
+        }
+    </script>
+</body>
+
+</html>

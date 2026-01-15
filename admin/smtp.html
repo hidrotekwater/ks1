@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMTP Ayarları - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item active">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">SMTP Ayarları</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/" target="_blank" class="topbar-btn" title="Siteyi Görüntüle">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="alert-container"></div>
+
+                <form id="smtp-form">
+                    <!-- SMTP Configuration -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-server"></i> SMTP Sunucu Ayarları</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">SMTP Host</label>
+                                    <input type="text" name="smtp_host" class="form-input" placeholder="smtp.gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">SMTP Port</label>
+                                    <input type="text" name="smtp_port" class="form-input" placeholder="587">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Kullanıcı Adı / E-posta</label>
+                                    <input type="text" name="smtp_user" class="form-input"
+                                        placeholder="example@gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Şifre / App Password</label>
+                                    <input type="password" name="smtp_pass" class="form-input" placeholder="••••••••">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Gönderen E-posta</label>
+                                    <input type="email" name="smtp_from" class="form-input"
+                                        placeholder="noreply@example.com">
+                                    <p class="form-help">E-postaların gönderileceği adres (boş bırakılırsa kullanıcı
+                                        adresi kullanılır)</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">SSL/TLS Kullan</label>
+                                    <select name="smtp_secure" class="form-select">
+                                        <option value="false">Hayır (STARTTLS - Port 587)</option>
+                                        <option value="true">Evet (SSL - Port 465)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test & Info -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-info-circle"></i> Bilgi</h2>
+                        </div>
+                        <div class="card-body">
+                            <p style="color: var(--admin-text-light); margin-bottom: 15px;">
+                                SMTP ayarları, başvuru formundan gelen bildirimlerin e-posta olarak gönderilmesi için
+                                gereklidir.
+                            </p>
+                            <p style="color: var(--admin-text-light); margin-bottom: 15px;">
+                                <strong>Gmail için:</strong> 2FA etkinleştirin ve "App Password" oluşturun. Normal
+                                şifreniz çalışmayacaktır.
+                            </p>
+                            <button type="button" class="btn btn-secondary" id="test-btn">
+                                <i class="fas fa-flask"></i> Bağlantıyı Test Et
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="save-btn">
+                        <i class="fas fa-save"></i> Kaydet
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadSettings();
+            document.getElementById('smtp-form').addEventListener('submit', saveSettings);
+            document.getElementById('test-btn').addEventListener('click', testSmtp);
+        });
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('/api/admin/settings');
+                if (!response.ok) throw new Error('Failed to load settings');
+
+                const settings = await response.json();
+
+                Object.keys(settings).forEach(key => {
+                    const input = document.querySelector(`[name="${key}"]`);
+                    if (input) {
+                        input.value = settings[key] || '';
+                    }
+                });
+            } catch (error) {
+                showAlert('error', 'Ayarlar yüklenirken hata oluştu');
+            }
+        }
+
+        async function saveSettings(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('save-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Kaydediliyor...';
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/api/admin/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) throw new Error('Failed to save');
+
+                showAlert('success', 'SMTP ayarları başarıyla kaydedildi!');
+            } catch (error) {
+                showAlert('error', 'Kaydetme hatası');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Kaydet';
+            }
+        }
+
+        async function testSmtp() {
+            const btn = document.getElementById('test-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Test ediliyor...';
+
+            const formData = new FormData(document.getElementById('smtp-form'));
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/api/admin/smtp/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showAlert('success', result.message);
+                } else {
+                    showAlert('error', result.error);
+                }
+            } catch (error) {
+                showAlert('error', 'Bağlantı testi başarısız');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-flask"></i> Bağlantıyı Test Et';
+            }
+        }
+    </script>
+</body>
+
+</html>

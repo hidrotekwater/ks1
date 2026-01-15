@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belge Doğrulama | Kosher Certification</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .verify-container {
+            max-width: 800px;
+            margin: 150px auto 100px;
+            padding: 0 20px;
+        }
+
+        .verify-card {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .verify-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .verify-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .verify-form {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .verify-form input {
+            flex: 1;
+            padding: 15px 25px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: var(--transition-normal);
+        }
+
+        .verify-form input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .verify-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition-normal);
+        }
+
+        .verify-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .result-area {
+            display: none;
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--bg-light);
+            margin-top: 20px;
+        }
+
+        .result-success {
+            border-left: 5px solid var(--success-color);
+        }
+
+        .result-error {
+            border-left: 5px solid var(--error-color);
+            background: #fff5f5;
+        }
+
+        .certificate-details {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .detail-item span {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 600px) {
+            .verify-form {
+                flex-direction: column;
+            }
+
+            .certificate-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header" id="header" style="background: var(--primary-color); padding: 15px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="/images/logo-new.png" alt="Logo" style="height: 35px;">
+            </a>
+            <a href="/" class="btn"
+                style="background: white; color: var(--primary-color); padding: 10px 25px; border-radius: 50px; font-weight: 600; text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> Ana Sayfa
+            </a>
+        </div>
+    </header>
+
+    <div class="verify-container">
+        <div class="verify-card">
+            <div class="verify-header">
+                <h1>Belge Doğrulama</h1>
+                <p>Sertifika durumunu kontrol etmek için firma adını veya belge numarasını giriniz.</p>
+            </div>
+
+            <form class="verify-form" id="verify-form">
+                <div class="autocomplete-wrapper" style="flex: 1; position: relative;">
+                    <input type="text" id="company_name" placeholder="Firma Adı veya Belge Numarası..." required
+                        autocomplete="off">
+                    <div id="autocomplete-list" class="autocomplete-list"></div>
+                </div>
+                <button type="submit" class="verify-btn">SORGULA</button>
+            </form>
+
+            <div id="result-area" class="result-area">
+                <!-- Results injected here -->
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .autocomplete-wrapper {
+            position: relative;
+        }
+
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .autocomplete-list.active {
+            display: block;
+        }
+
+        .autocomplete-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        .autocomplete-item:hover,
+        .autocomplete-item.selected {
+            background: var(--bg-light);
+        }
+
+        .autocomplete-item:last-child {
+            border-bottom: none;
+        }
+
+        .autocomplete-item .company-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .autocomplete-item .cert-no {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+    </style>
+
+    <script>
+        const input = document.getElementById('company_name');
+        const autocompleteList = document.getElementById('autocomplete-list');
+        let debounceTimer;
+
+        // Autocomplete: Inputa yazıldıkça ara
+        input.addEventListener('input', function () {
+            clearTimeout(debounceTimer);
+            const query = this.value.trim();
+
+            if (query.length < 1) {
+                autocompleteList.classList.remove('active');
+                return;
+            }
+
+            debounceTimer = setTimeout(async () => {
+                try {
+                    const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                    const results = await res.json();
+
+                    if (results.length > 0) {
+                        autocompleteList.innerHTML = results.map(r => `
+                            <div class="autocomplete-item" data-value="${r.company_name}">
+                                <div class="company-name">${r.company_name}</div>
+                                <div class="cert-no">Belge No: ${r.certificate_no || '-'}</div>
+                            </div>
+                        `).join('');
+                        autocompleteList.classList.add('active');
+                    } else {
+                        autocompleteList.classList.remove('active');
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }, 300);
+        });
+
+        // Autocomplete: Seçim yapıldığında
+        autocompleteList.addEventListener('click', function (e) {
+            const item = e.target.closest('.autocomplete-item');
+            if (item) {
+                input.value = item.dataset.value;
+                autocompleteList.classList.remove('active');
+            }
+        });
+
+        // Dışarı tıklanınca kapat
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.autocomplete-wrapper')) {
+                autocompleteList.classList.remove('active');
+            }
+        });
+
+        // Form Submit
+        document.getElementById('verify-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            autocompleteList.classList.remove('active');
+            const companyName = document.getElementById('company_name').value;
+            const resultArea = document.getElementById('result-area');
+
+            resultArea.style.display = 'block';
+            resultArea.innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin"></i> Sorgulanıyor...</div>';
+
+            try {
+                const response = await fetch('/api/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ company_name: companyName })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    const cert = data.certificate;
+                    resultArea.className = 'result-area result-success';
+                    resultArea.innerHTML = `
+                        <div style="color: var(--success-color); font-weight: 700; margin-bottom: 10px;">
+                            <i class="fas fa-check-circle"></i> Sertifika Doğrulandı
+                        </div>
+                        <h3>${cert.company_name}</h3>
+                        <div class="certificate-details">
+                            <div class="detail-item">
+                                <label>Belge No</label>
+                                <span>${cert.certificate_no}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Durum</label>
+                                <span class="status-badge status-${cert.status}">${cert.status === 'active' ? 'Aktif' : 'Pasif'}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Yayınlanma</label>
+                                <span>${cert.issue_date}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Geçerlilik</label>
+                                <span>${cert.expiry_date}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultArea.className = 'result-area result-error';
+                    resultArea.innerHTML = `
+                        <div style="color: var(--error-color); font-weight: 700;">
+                            <i class="fas fa-exclamation-triangle"></i> Hata
+                        </div>
+                        <p>${data.error}</p>
+                    `;
+                }
+            } catch (error) {
+                resultArea.innerHTML = '<p>Sistem hatası oluştu, lütfen tekrar deneyin.</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>

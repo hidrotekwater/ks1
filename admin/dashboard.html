@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/" target="_blank" class="topbar-btn" title="Siteyi Görüntüle">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-posts">0</div>
+                            <div class="stat-label">Toplam Yazı</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-published">0</div>
+                            <div class="stat-label">Yayında</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-submissions">0</div>
+                            <div class="stat-label">Toplam Başvuru</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fas fa-envelope-open"></i>
+                        </div>
+                        <div>
+                            <div class="stat-value" id="stat-unread">0</div>
+                            <div class="stat-label">Okunmamış</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Submissions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Son Başvurular</h2>
+                        <a href="/admin/submissions.html" class="btn btn-secondary"
+                            style="padding: 8px 16px; font-size: 0.85rem;">
+                            Tümünü Gör
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Firma</th>
+                                        <th>Yetkili</th>
+                                        <th>E-posta</th>
+                                        <th>Tarih</th>
+                                        <th>Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-submissions">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted">Yükleniyor...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Hızlı İşlemler</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex gap-2" style="flex-wrap: wrap;">
+                            <a href="/admin/blog-edit.html" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Yeni Blog Yazısı
+                            </a>
+                            <a href="/admin/settings.html" class="btn btn-secondary">
+                                <i class="fas fa-cog"></i> Site Ayarları
+                            </a>
+                            <a href="/admin/seo.html" class="btn btn-secondary">
+                                <i class="fas fa-search"></i> SEO Ayarları
+                            </a>
+                            <a href="/" target="_blank" class="btn btn-secondary">
+                                <i class="fas fa-external-link-alt"></i> Siteyi Görüntüle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Load dashboard stats
+            loadDashboardStats();
+        });
+
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                if (!response.ok) throw new Error('Failed to load stats');
+
+                const stats = await response.json();
+
+                document.getElementById('stat-posts').textContent = stats.totalPosts;
+                document.getElementById('stat-published').textContent = stats.publishedPosts;
+                document.getElementById('stat-submissions').textContent = stats.totalSubmissions;
+                document.getElementById('stat-unread').textContent = stats.unreadSubmissions;
+                document.getElementById('unread-count').textContent = stats.unreadSubmissions;
+
+                // Render recent submissions
+                const tbody = document.getElementById('recent-submissions');
+                if (stats.recentSubmissions.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Henüz başvuru yok</td></tr>';
+                } else {
+                    tbody.innerHTML = stats.recentSubmissions.map(sub => `
+                        <tr>
+                            <td>${sub.company_name}</td>
+                            <td>${sub.contact_name}</td>
+                            <td>${sub.email}</td>
+                            <td>${new Date(sub.created_at).toLocaleDateString('tr-TR')}</td>
+                            <td>
+                                <span class="status-badge ${sub.is_read ? 'status-read' : 'status-unread'}">
+                                    ${sub.is_read ? 'Okundu' : 'Yeni'}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+    </script>
+</body>
+
+</html>

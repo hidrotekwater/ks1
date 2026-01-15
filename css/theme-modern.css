@@ -1,0 +1,409 @@
+/* ===================================
+   THEME: GLOBAL KOSHER - Kırmızı/Bordo Tema
+   Kırmızı header, modern profesyonel görünüm
+   =================================== */
+
+/* Theme Variables Override */
+body.theme-modern {
+    --primary-color: #8b1e3f;
+    --primary-dark: #6b1530;
+    --primary-light: #a52a4f;
+    --secondary-color: #5c1428;
+    --accent-color: #f4b942;
+    --text-dark: #2c1810;
+    --text-light: #6b5750;
+    --text-white: #FFFFFF;
+    --bg-light: #faf8f7;
+    --bg-white: #FFFFFF;
+    --bg-dark: #2c1810;
+    --border-color: #e8e0dc;
+    --gradient-primary: linear-gradient(135deg, #8b1e3f 0%, #6b1530 100%);
+    --gradient-hero: linear-gradient(180deg, #faf8f7 0%, #f3efed 100%);
+}
+
+/* Header - Red Banner Style */
+body.theme-modern .header {
+    background: var(--primary-color);
+    padding: 0;
+}
+
+body.theme-modern .header-inner {
+    padding: 12px 0;
+}
+
+body.theme-modern .nav-link {
+    background: transparent;
+    color: var(--text-white);
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 0;
+    padding: 8px 15px;
+}
+
+body.theme-modern .nav-link:hover,
+body.theme-modern .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent-color);
+}
+
+/* Hero Section - Red Gradient with Image */
+body.theme-modern .hero {
+    background: linear-gradient(135deg, rgba(139, 30, 63, 0.9) 0%, rgba(107, 21, 48, 0.85) 100%),
+        url('../images/hero-bg.jpg') center/cover no-repeat;
+    min-height: 85vh;
+    position: relative;
+}
+
+body.theme-modern .hero-content {
+    color: white;
+    max-width: 650px;
+}
+
+body.theme-modern .hero-title {
+    font-size: 3.2rem;
+    color: white;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+body.theme-modern .hero-title span {
+    display: block;
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 15px;
+    background: none;
+    -webkit-text-fill-color: inherit;
+}
+
+body.theme-modern .btn-primary {
+    background: var(--accent-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    padding: 15px 35px;
+    border-radius: 6px;
+}
+
+body.theme-modern .btn-primary:hover {
+    background: #d9a438;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(244, 185, 66, 0.4);
+}
+
+body.theme-modern .btn-outline {
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+}
+
+body.theme-modern .btn-outline:hover {
+    background: white;
+    color: var(--primary-color);
+}
+
+/* About Section with Green Accent Box */
+body.theme-modern .about-section {
+    padding: 80px 0;
+    background: var(--bg-white);
+}
+
+body.theme-modern .about-highlight {
+    background: #27ae60;
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+/* Stats Section - Red Banner */
+body.theme-modern .stats-section {
+    background: var(--gradient-primary);
+    padding: 50px 0;
+}
+
+body.theme-modern .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+body.theme-modern .stat-item {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+body.theme-modern .stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+body.theme-modern .stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Process Section - Red Accents */
+body.theme-modern .process-section {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+body.theme-modern .process-step {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+body.theme-modern .process-step:hover {
+    box-shadow: 0 10px 30px rgba(139, 30, 63, 0.1);
+}
+
+body.theme-modern .step-number {
+    background: var(--gradient-primary);
+}
+
+/* Features - Red Cards */
+body.theme-modern .features {
+    padding: 80px 0;
+    background: var(--bg-white);
+}
+
+body.theme-modern .feature-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+body.theme-modern .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(139, 30, 63, 0.1);
+    border-color: var(--primary-color);
+}
+
+body.theme-modern .feature-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+body.theme-modern .feature-icon i {
+    font-size: 1.6rem;
+    color: white;
+}
+
+body.theme-modern .feature-title {
+    color: var(--text-dark);
+}
+
+body.theme-modern .feature-text {
+    color: var(--text-light);
+}
+
+/* Form Section - Red Theme */
+body.theme-modern .application-form-wrapper {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(139, 30, 63, 0.08);
+    border-top: 4px solid var(--primary-color);
+    padding: 40px;
+}
+
+body.theme-modern .form-input:focus,
+body.theme-modern .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.1);
+}
+
+body.theme-modern .btn-submit {
+    background: var(--gradient-primary);
+    border-radius: 6px;
+}
+
+/* Why Section - Red */
+body.theme-modern .why-section {
+    background: var(--bg-light);
+    padding: 80px 0;
+}
+
+body.theme-modern .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+body.theme-modern .why-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+body.theme-modern .why-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 30, 63, 0.1);
+}
+
+body.theme-modern .why-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+body.theme-modern .why-icon i {
+    color: white;
+    font-size: 1.5rem;
+}
+
+body.theme-modern .why-title {
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+body.theme-modern .why-text {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Testimonials - Red Accent */
+body.theme-modern .testimonials-section {
+    background: white;
+    padding: 80px 0;
+}
+
+body.theme-modern .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+body.theme-modern .testimonial-card {
+    background: var(--bg-light);
+    padding: 35px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+}
+
+body.theme-modern .testimonial-author {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* CTA Section - Red */
+body.theme-modern .cta-section {
+    background: var(--gradient-primary);
+    padding: 80px 0;
+}
+
+body.theme-modern .cta-title {
+    color: white;
+    font-size: 2.5rem;
+}
+
+body.theme-modern .cta-text {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.theme-modern .cta-section .btn {
+    background: var(--accent-color);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+body.theme-modern .cta-section .btn:hover {
+    background: #d9a438;
+}
+
+/* Footer - Dark Red/Brown */
+body.theme-modern .footer {
+    background: var(--bg-dark);
+    padding: 60px 0 30px;
+}
+
+body.theme-modern .social-links a {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+body.theme-modern .social-links a:hover {
+    background: var(--primary-color);
+}
+
+body.theme-modern .footer-links a:hover {
+    color: var(--accent-color);
+}
+
+/* FAQ - Red */
+body.theme-modern .faq-section {
+    background: var(--bg-light);
+    padding: 80px 0;
+}
+
+body.theme-modern .faq-question {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+body.theme-modern .faq-question i {
+    color: var(--primary-color);
+}
+
+/* Section Headers */
+body.theme-modern .section-title {
+    font-size: 2.2rem;
+    color: var(--text-dark);
+}
+
+body.theme-modern .section-header {
+    margin-bottom: 50px;
+}
+
+/* Partners */
+body.theme-modern .partners-section {
+    background: var(--bg-light);
+    padding: 60px 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    body.theme-modern .hero-title {
+        font-size: 2.5rem;
+    }
+
+    body.theme-modern .stats-grid,
+    body.theme-modern .why-grid,
+    body.theme-modern .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body.theme-modern .hero-title {
+        font-size: 2rem;
+    }
+
+    body.theme-modern .stats-grid,
+    body.theme-modern .why-grid,
+    body.theme-modern .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}

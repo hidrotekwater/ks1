@@ -1,0 +1,442 @@
+/* ===================================
+   THEME: KOSHERCERT GREEN - Yeşil Tema
+   Yeşil header, güven veren profesyonel görünüm
+   =================================== */
+
+/* Theme Variables Override */
+body.theme-elegant {
+    --primary-color: #1a5f4a;
+    --primary-dark: #134839;
+    --primary-light: #27836a;
+    --secondary-color: #0d4034;
+    --accent-color: #e74c3c;
+    --accent-orange: #e67e22;
+    --text-dark: #1a2f2a;
+    --text-light: #5a706a;
+    --text-white: #FFFFFF;
+    --bg-light: #f5f8f7;
+    --bg-white: #FFFFFF;
+    --bg-dark: #1a2f2a;
+    --border-color: #d8e2df;
+    --gradient-primary: linear-gradient(135deg, #1a5f4a 0%, #27836a 100%);
+    --gradient-hero: linear-gradient(180deg, #f5f8f7 0%, #e8f0ed 100%);
+}
+
+/* Header - Green Banner Style */
+body.theme-elegant .header {
+    background: var(--primary-color);
+    padding: 0;
+}
+
+body.theme-elegant .header-inner {
+    padding: 12px 0;
+}
+
+body.theme-elegant .nav-link {
+    background: transparent;
+    color: var(--text-white);
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 0;
+    padding: 8px 15px;
+}
+
+body.theme-elegant .nav-link:hover,
+body.theme-elegant .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #8fffdb;
+}
+
+/* Hero Section - Green with City Overlay */
+body.theme-elegant .hero {
+    background: linear-gradient(135deg, rgba(26, 95, 74, 0.9) 0%, rgba(39, 131, 106, 0.85) 100%),
+        url('../images/hero-bg.jpg') center/cover no-repeat;
+    min-height: 80vh;
+    position: relative;
+}
+
+body.theme-elegant .hero-content {
+    color: white;
+    max-width: 600px;
+}
+
+body.theme-elegant .hero-title {
+    font-size: 3rem;
+    color: white;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+body.theme-elegant .hero-title span {
+    display: block;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 15px;
+    background: none;
+    -webkit-text-fill-color: inherit;
+}
+
+body.theme-elegant .btn-primary {
+    background: white;
+    color: var(--primary-color);
+    font-weight: 700;
+    padding: 14px 30px;
+    border-radius: 6px;
+}
+
+body.theme-elegant .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.theme-elegant .btn-outline {
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+}
+
+body.theme-elegant .btn-outline:hover {
+    background: white;
+    color: var(--primary-color);
+}
+
+/* About Section - Green Theme */
+body.theme-elegant .about-section {
+    padding: 80px 0;
+    background: var(--bg-white);
+}
+
+body.theme-elegant .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* Stats Section - Green Banner */
+body.theme-elegant .stats-section {
+    background: var(--gradient-primary);
+    padding: 50px 0;
+}
+
+body.theme-elegant .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+body.theme-elegant .stat-item {
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+body.theme-elegant .stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+body.theme-elegant .stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Process Section - Green Steps */
+body.theme-elegant .process-section {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+body.theme-elegant .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+body.theme-elegant .process-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+body.theme-elegant .process-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+body.theme-elegant .process-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+body.theme-elegant .step-number {
+    background: var(--gradient-primary);
+}
+
+/* Features - Green Cards */
+body.theme-elegant .features {
+    padding: 80px 0;
+    background: var(--bg-white);
+}
+
+body.theme-elegant .feature-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+body.theme-elegant .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(26, 95, 74, 0.1);
+    border-color: var(--primary-color);
+}
+
+body.theme-elegant .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+body.theme-elegant .feature-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+body.theme-elegant .feature-title {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+body.theme-elegant .feature-text {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Form Section - Green Sidebar */
+body.theme-elegant .application-form-wrapper {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(26, 95, 74, 0.08);
+    border-top: 4px solid var(--primary-color);
+    padding: 35px;
+}
+
+body.theme-elegant .form-input:focus,
+body.theme-elegant .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 95, 74, 0.1);
+}
+
+body.theme-elegant .btn-submit {
+    background: var(--accent-color);
+    border-radius: 6px;
+}
+
+body.theme-elegant .btn-submit:hover {
+    background: #c0392b;
+}
+
+/* Why Section - Green */
+body.theme-elegant .why-section {
+    background: var(--bg-white);
+    padding: 80px 0;
+}
+
+body.theme-elegant .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+body.theme-elegant .why-card {
+    background: var(--bg-light);
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+body.theme-elegant .why-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(26, 95, 74, 0.1);
+}
+
+body.theme-elegant .why-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+body.theme-elegant .why-icon i {
+    color: white;
+    font-size: 1.5rem;
+}
+
+body.theme-elegant .why-title {
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+body.theme-elegant .why-text {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Testimonials - Green Accent */
+body.theme-elegant .testimonials-section {
+    background: var(--bg-light);
+    padding: 80px 0;
+}
+
+body.theme-elegant .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+body.theme-elegant .testimonial-card {
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+}
+
+body.theme-elegant .testimonial-author {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* CTA Section - Green */
+body.theme-elegant .cta-section {
+    background: var(--gradient-primary);
+    padding: 80px 0;
+}
+
+body.theme-elegant .cta-title {
+    color: white;
+    font-size: 2.5rem;
+}
+
+body.theme-elegant .cta-text {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+body.theme-elegant .cta-section .btn {
+    background: white;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+body.theme-elegant .cta-section .btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Footer - Dark Green */
+body.theme-elegant .footer {
+    background: var(--bg-dark);
+    padding: 60px 0 30px;
+}
+
+body.theme-elegant .social-links a {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+body.theme-elegant .social-links a:hover {
+    background: var(--primary-color);
+}
+
+body.theme-elegant .footer-links a:hover {
+    color: #8fffdb;
+}
+
+/* FAQ - Green */
+body.theme-elegant .faq-section {
+    background: var(--bg-white);
+    padding: 80px 0;
+}
+
+body.theme-elegant .faq-question {
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+body.theme-elegant .faq-question i {
+    color: var(--primary-color);
+}
+
+/* Section Headers */
+body.theme-elegant .section-title {
+    font-size: 2.2rem;
+    color: var(--text-dark);
+}
+
+body.theme-elegant .section-header {
+    margin-bottom: 50px;
+}
+
+/* Partners */
+body.theme-elegant .partners-section {
+    background: var(--bg-light);
+    padding: 60px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    body.theme-elegant .hero-title {
+        font-size: 2.5rem;
+    }
+
+    body.theme-elegant .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    body.theme-elegant .stats-grid,
+    body.theme-elegant .process-grid,
+    body.theme-elegant .why-grid,
+    body.theme-elegant .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body.theme-elegant .hero-title {
+        font-size: 2rem;
+    }
+
+    body.theme-elegant .stats-grid,
+    body.theme-elegant .process-grid,
+    body.theme-elegant .why-grid,
+    body.theme-elegant .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}

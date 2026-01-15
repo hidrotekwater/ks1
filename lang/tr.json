@@ -1,0 +1,113 @@
+{
+    "lang": "tr",
+    "lang_name": "Türkçe",
+    "nav": {
+        "home": "ANA SAYFA",
+        "kosher_certificate": "KOSHER BELGESİ",
+        "contact": "İLETİŞİM",
+        "apply": "BAŞVUR",
+        "certificate_tracking": "BELGE TAKİP"
+    },
+    "hero": {
+        "title": "GÜVENİLİR",
+        "title_span": "Kosher Sertifikası",
+        "subtitle": "Türkiye'nin lider Kosher sertifikasyon kuruluşu",
+        "btn_apply": "HIZLI BAŞVURU",
+        "btn_how": "NASIL ÇALIŞIR?"
+    },
+    "features": {
+        "title": "Hizmetlerimiz",
+        "subtitle": "Neden bizi tercih etmelisiniz?",
+        "expert_audit": "Uzman Denetim",
+        "expert_audit_text": "Alanında uzman ve deneyimli denetçilerimiz ile güvenilir kosher belgelendirme hizmeti sunuyoruz.",
+        "global_validity": "Global Geçerlilik",
+        "global_validity_text": "Uluslararası standartlara uygun sertifikalarımız dünya genelinde geçerliliğe sahiptir.",
+        "fast_process": "Hızlı Süreç",
+        "fast_process_text": "Optimize edilmiş süreçlerimiz ile hızlı ve etkili sertifikasyon hizmeti sağlıyoruz."
+    },
+    "stats": {
+        "certified_products": "Sertifikalı Ürün",
+        "happy_customers": "Mutlu Müşteri",
+        "valid_countries": "Ülkede Geçerli",
+        "years_experience": "Yıllık Deneyim"
+    },
+    "why": {
+        "title": "Neden Bizi Tercih Etmelisiniz?",
+        "subtitle": "Sertifikasyon sürecinizde size en iyi hizmeti sunmak için buradayız",
+        "reliability": "Güvenilirlik",
+        "reliability_text": "Uluslararası standartlarda, şeffaf ve güvenilir sertifikasyon süreçleri sunuyoruz.",
+        "global_recognition": "Global Tanınırlık",
+        "global_recognition_text": "Sertifikalarımız dünya genelinde kabul görmekte ve ürünlerinizi global pazarlara açmaktadır.",
+        "fast_process": "Hızlı Süreç",
+        "fast_process_text": "Optimize edilmiş süreçlerimiz sayesinde en kısa sürede sertifikanızı alabilirsiniz.",
+        "support_247": "7/24 Destek",
+        "support_247_text": "Uzman ekibimiz tüm sorularınız için her zaman yanınızda ve desteğe hazır."
+    },
+    "process": {
+        "title": "Kosher Belgelendirme Süreci",
+        "subtitle": "Basit ve şeffaf süreçlerimizle Kosher sertifikanızı hızlıca alın",
+        "step1_title": "Başvuru ve İnceleme",
+        "step1_text": "Online başvuru formunu doldurun. Uzman ekibimiz başvurunuzu inceleyerek sizinle iletişime geçecektir.",
+        "step2_title": "Denetim ve Kontrol",
+        "step2_text": "Uzman denetçilerimiz tesislerinizi yerinde ziyaret ederek detaylı kontrol gerçekleştirir.",
+        "step3_title": "Sertifika Onayı",
+        "step3_text": "Tüm kriterler sağlandığında Kosher sertifikanız onaylanır ve size teslim edilir."
+    },
+    "form": {
+        "title": "Başvuru Formu",
+        "company_name": "Firma Adı",
+        "contact_name": "Yetkili Ad Soyad",
+        "phone": "Telefon",
+        "email": "E-Posta",
+        "product_group": "Ürün Grubu",
+        "select": "Seçiniz",
+        "food": "Gıda Ürünleri",
+        "beverage": "İçecekler",
+        "dairy": "Süt Ürünleri",
+        "meat": "Et ve Et Ürünleri",
+        "grain": "Tahıl Ürünleri",
+        "other": "Diğer",
+        "submit": "Gönder"
+    },
+    "faq": {
+        "title": "Sık Sorulan Sorular",
+        "subtitle": "Merak ettiğiniz soruların cevapları",
+        "q1": "Kosher sertifikası nedir?",
+        "a1": "Kosher sertifikası, gıda ürünlerinin Yahudi dini kurallarına (Kashrut) uygun olarak üretildiğini belgeleyen uluslararası geçerliliğe sahip bir sertifikadır.",
+        "q2": "Kosher sertifikası almak ne kadar sürer?",
+        "a2": "Başvuru sürecimiz ortalama 2-4 hafta sürmektedir. Süre, üretim tesisinin büyüklüğüne ve ürün çeşitliliğine göre değişebilir.",
+        "q3": "Hangi ürünler Kosher sertifikası alabilir?",
+        "a3": "Gıda, içecek, süt ürünleri, tahıl ürünleri, et ürünleri ve birçok farklı kategorideki ürünler Kosher sertifikası alabilir."
+    },
+    "testimonials": {
+        "title": "Müşterilerimizin Görüşleri",
+        "subtitle": "Başarılı iş ortaklarımızın deneyimleri"
+    },
+    "partners": {
+        "title": "Güvenilen Markalar"
+    },
+    "cta": {
+        "title": "Kosher Sertifikanızı Bugün Alın",
+        "text": "Ürünlerinizi global pazarlara taşıyın. Uzman ekibimiz sertifikasyon sürecinizde yanınızda.",
+        "btn": "Hemen Başvur"
+    },
+    "blog": {
+        "title": "Blog Yazılarımız",
+        "subtitle": "Kosher hakkında güncel bilgiler ve makaleler",
+        "view_all": "Tüm Yazıları Gör"
+    },
+    "footer": {
+        "description": "Güvenilir ve uluslararası standartlarda Kosher belgelendirme hizmetleri sunuyoruz. Ürünlerinizi global pazarlara taşıyın.",
+        "quick_links": "Hızlı Linkler",
+        "services": "Hizmetler",
+        "contact": "İletişim",
+        "copyright": "© 2025 Kosher Certification. Tüm hakları saklıdır."
+    },
+    "whatsapp": {
+        "support": "Canlı Destek",
+        "response_time": "Genellikle dakikalar içinde yanıt verir",
+        "hello": "Merhaba! 👋",
+        "how_help": "Size nasıl yardımcı olabiliriz?",
+        "start_chat": "Sohbeti Başlat"
+    }
+}

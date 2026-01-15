@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kosher sertifikasyon hakkında en güncel bilgiler ve makaleler">
+    <meta name="keywords" content="kosher, blog, sertifikasyon, gıda güvenliği">
+    <title>Blog - Kosher Sertifikasyon</title>
+
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="logo-text">
+                        KOSHER
+                        <span>Certification</span>
+                    </div>
+                </a>
+
+                <nav class="nav">
+                    <ul class="nav-list" id="nav-list">
+                        <li><a href="/" class="nav-link">Ana Sayfa</a></li>
+                        <li><a href="/#hizmetler" class="nav-link">Hizmetler</a></li>
+                        <li><a href="/#surec" class="nav-link">Süreç</a></li>
+                        <li><a href="/blog.html" class="nav-link active">Blog</a></li>
+                        <li><a href="/#iletisim" class="nav-link">İletişim</a></li>
+                    </ul>
+                    <a href="/#basvuru" class="nav-btn">
+                        <i class="fas fa-user"></i>
+                        Başvuru
+                    </a>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Menü">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blog Section -->
+    <section class="blog-section" style="margin-top: 80px; min-height: 70vh;">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Blog</h1>
+                <p class="section-subtitle">
+                    Kosher sertifikasyon hakkında en güncel bilgiler ve makaleler
+                </p>
+            </div>
+
+            <div class="blog-grid" id="blog-grid">
+                <!-- Blog posts will be loaded dynamically -->
+                <div class="loading-message"
+                    style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #6C757D;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 15px;">Blog yazıları yükleniyor...</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div id="blog-pagination" class="pagination"
+                style="display: flex; justify-content: center; gap: 10px; margin-top: 40px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-star-of-david"></i>
+                        </div>
+                        <div class="logo-text">
+                            KOSHER
+                            <span>Certification</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">
+                        Güvenilir ve uluslararası standartlarda Kosher belgelendirme hizmetleri sunuyoruz.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Hızlı Linkler</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Ana Sayfa</a></li>
+                        <li><a href="/#hizmetler">Hizmetlerimiz</a></li>
+                        <li><a href="/#surec">Süreç</a></li>
+                        <li><a href="/blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Hizmetler</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Kosher Sertifikası</a></li>
+                        <li><a href="#">Danışmanlık</a></li>
+                        <li><a href="#">Denetim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">İletişim</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>İstanbul, Türkiye</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+90 (212) 000 00 00</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@koshercert.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2025 Kosher Certification. Tüm hakları saklıdır.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/902120000000" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Load blog posts
+        async function loadBlogPosts() {
+            const blogGrid = document.getElementById('blog-grid');
+
+            try {
+                const response = await fetch('/api/blog?status=published');
+
+                if (!response.ok) {
+                    throw new Error('Failed to load blog posts');
+                }
+
+                const posts = await response.json();
+
+                if (posts.length === 0) {
+                    blogGrid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #6C757D;">
+                            <i class="fas fa-newspaper fa-3x" style="margin-bottom: 15px;"></i>
+                            <p>Henüz blog yazısı bulunmamaktadır.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                blogGrid.innerHTML = posts.map(post => `
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="${post.featured_image || '/images/blog-default.jpg'}" alt="${post.title}">
+                        </div>
+                        <div class="blog-content">
+                            <p class="blog-date">
+                                <i class="far fa-calendar"></i> ${new Date(post.created_at).toLocaleDateString('tr-TR')}
+                            </p>
+                            <h2 class="blog-title">${post.title}</h2>
+                            <p class="blog-excerpt">${post.excerpt || ''}</p>
+                            <a href="/blog-detail.html?slug=${post.slug}" class="blog-link">
+                                Devamını Oku <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading blog posts:', error);
+                blogGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #6C757D;">
+                        <i class="fas fa-newspaper fa-3x" style="margin-bottom: 15px;"></i>
+                        <p>Blog yazıları yüklenirken bir hata oluştu.</p>
+                    </div>
+                `;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadBlogPosts);
+    </script>
+</body>
+
+</html>

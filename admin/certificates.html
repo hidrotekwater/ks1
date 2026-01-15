@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sertifika Yönetimi - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #34495e;
+            font-size: 13px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn-save {
+            background: #3498db;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-save:hover {
+            background: #2980b9;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .btn-action {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin: 0 5px;
+        }
+
+        .btn-edit {
+            color: #f39c12;
+        }
+
+        .btn-delete {
+            color: #e74c3c;
+        }
+
+        .warning-alert {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #ffc107;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item active">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Sertifika Yönetimi</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/" target="_blank" class="topbar-btn" title="Siteyi Görüntüle">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="expiration-alert"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Kayıtlı Firmalar ve Sertifikalar</h2>
+                        <button class="btn btn-primary" onclick="openModal()">
+                            <i class="fas fa-plus"></i> Yeni Ekle
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Firma Adı</th>
+                                        <th>Belge No</th>
+                                        <th>Veriliş Tarihi</th>
+                                        <th>Bitiş Tarihi</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="certTableBody">
+                                    <tr>
+                                        <td colspan="6" class="text-center">Yükleniyor...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ekleme/Düzenleme Modalı -->
+    <div class="modal" id="certModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Firma/Sertifika Bilgileri</h2>
+                <button onclick="closeModal()"
+                    style="background:none;border:none;font-size:1.5rem;cursor:pointer">&times;</button>
+            </div>
+            <form id="certForm">
+                <input type="hidden" id="certId">
+
+                <div class="input-group full-width">
+                    <label>Firma Adı</label>
+                    <input type="text" id="company_name" required>
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Telefon</label>
+                        <input type="text" id="phone">
+                    </div>
+                    <div class="input-group">
+                        <label>E-posta</label>
+                        <input type="email" id="email">
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Adres</label>
+                    <input type="text" id="address">
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Sertifika No</label>
+                        <input type="text" id="certificate_no" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Durum</label>
+                        <select id="status">
+                            <option value="active">Aktif</option>
+                            <option value="suspended">Askıda</option>
+                            <option value="expired">Süresi Dolmuş</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Veriliş Tarihi</label>
+                        <input type="date" id="issue_date" required onchange="calculateExpiry()">
+                    </div>
+                    <div class="input-group">
+                        <label>Bitiş Tarihi (Otomatik +1 Yıl)</label>
+                        <input type="date" id="expiry_date" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Admin.js handles sidebar toggle and basic auth check via API usually, 
+            // but we'll add specific page loads here.
+            // If admin.js changes location on fail, we are good.
+            loadCertificates();
+            loadExpiringCertificates();
+        });
+
+        // Sertifikaları Listele
+        async function loadCertificates() {
+            const tableBody = document.getElementById('certTableBody');
+
+            try {
+                const res = await fetch('/api/admin/certificates');
+                if (!res.ok) throw new Error('API Error');
+                const certs = await res.json();
+
+                tableBody.innerHTML = '';
+                if (certs.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="6" class="text-center">Kayıt bulunamadı.</td></tr>';
+                    return;
+                }
+
+                certs.forEach(cert => {
+                    // Expiry check for status badge
+                    const today = new Date();
+                    const expiry = new Date(cert.expiry_date);
+                    const diffDays = Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
+
+                    let statusClass = 'status-' + cert.status;
+                    let displayStatus = cert.status === 'active' ? 'Aktif' : (cert.status === 'expired' ? 'Süresi Dolmuş' : 'Askıda');
+
+                    if (cert.status === 'active' && diffDays <= 30 && diffDays > 0) {
+                        statusClass = 'status-warning';
+                        displayStatus = `Yenileme Yakın (${diffDays} gün)`;
+                    }
+
+                    tableBody.innerHTML += `
+                        <tr>
+                            <td>
+                                <strong>${cert.company_name}</strong><br>
+                                <small style="color:#666">${cert.phone || '-'} | ${cert.email || '-'}</small>
+                            </td>
+                            <td>${cert.certificate_no || '-'}</td>
+                            <td>${formatDate(cert.issue_date)}</td>
+                            <td>${formatDate(cert.expiry_date)}</td>
+                            <td><span class="status-badge ${statusClass}">${displayStatus}</span></td>
+                            <td>
+                                <button class="btn-action btn-edit" onclick="editCert(${cert.id})"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action btn-delete" onclick="deleteCert(${cert.id})"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (e) {
+                console.error(e);
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Veriler yüklenirken hata oluştu.</td></tr>';
+            }
+        }
+
+        // Süresi Yaklaşanları Kontrol Et
+        async function loadExpiringCertificates() {
+            try {
+                const res = await fetch('/api/admin/certificates/expiring');
+                const expiring = await res.json();
+
+                if (expiring.length > 0) {
+                    const alertDiv = document.getElementById('expiration-alert');
+                    alertDiv.innerHTML = `
+                        <div class="warning-alert">
+                            <i class="fas fa-exclamation-triangle fa-2x"></i>
+                            <div>
+                                <strong>Dikkat!</strong>
+                                Önümüzdeki 30 gün içinde süresi dolacak <strong>${expiring.length}</strong> sertifika bulunmaktadır. Lütfen yenileme işlemlerini başlatınız.
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Modal İşlemleri
+        function openModal() {
+            document.getElementById('certForm').reset();
+            document.getElementById('certId').value = '';
+            document.getElementById('status').value = 'active';
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('issue_date').value = today;
+            calculateExpiry();
+
+            document.getElementById('certModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('certModal').classList.remove('active');
+        }
+
+        function calculateExpiry() {
+            const issueDateVal = document.getElementById('issue_date').value;
+            if (issueDateVal) {
+                const date = new Date(issueDateVal);
+                date.setFullYear(date.getFullYear() + 1);
+                document.getElementById('expiry_date').value = date.toISOString().split('T')[0];
+            }
+        }
+
+        async function editCert(id) {
+            try {
+                const res = await fetch('/api/admin/certificates');
+                const certs = await res.json();
+                const cert = certs.find(c => c.id === id);
+
+                if (cert) {
+                    document.getElementById('certId').value = cert.id;
+                    document.getElementById('company_name').value = cert.company_name;
+                    document.getElementById('phone').value = cert.phone || '';
+                    document.getElementById('email').value = cert.email || '';
+                    document.getElementById('address').value = cert.address || '';
+                    document.getElementById('certificate_no').value = cert.certificate_no || '';
+                    document.getElementById('status').value = cert.status;
+                    document.getElementById('issue_date').value = cert.issue_date || '';
+                    document.getElementById('expiry_date').value = cert.expiry_date || '';
+
+                    document.getElementById('certModal').classList.add('active');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function deleteCert(id) {
+            if (confirm('Bu sertifikayı silmek istediğinize emin misiniz?')) {
+                await fetch(`/api/admin/certificates/${id}`, { method: 'DELETE' });
+                loadCertificates();
+            }
+        }
+
+        // Form Submit
+        document.getElementById('certForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = document.getElementById('certId').value;
+            const data = {
+                company_name: document.getElementById('company_name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                certificate_no: document.getElementById('certificate_no').value,
+                status: document.getElementById('status').value,
+                issue_date: document.getElementById('issue_date').value,
+                expiry_date: document.getElementById('expiry_date').value
+            };
+
+            const url = id ? `/api/admin/certificates/${id}` : '/api/admin/certificates';
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (res.ok) {
+                    closeModal();
+                    loadCertificates();
+                    loadExpiringCertificates(); // Listeyi güncelle
+                } else {
+                    const err = await res.json();
+                    alert('İşlem başarısız: ' + (err.error || 'Bilinmeyen hata'));
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Bağlantı hatası');
+            }
+        });
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            return new Date(dateStr).toLocaleDateString('tr-TR');
+        }
+    </script>
+</body>
+
+</html>

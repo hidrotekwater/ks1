@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Yazıları - Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/admin/dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-star-of-david"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        KOSHER
+                        <span>Admin Panel</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Ana Menü</div>
+                    <a href="/admin/dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/admin/certificates.html" class="nav-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikalar</span>
+                    </a>
+                    <a href="/admin/submissions.html" class="nav-item">
+                        <i class="fas fa-inbox"></i>
+                        <span>Başvurular</span>
+                        <span class="nav-badge" id="unread-count">0</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">İçerik</div>
+                    <a href="/admin/blog-list.html" class="nav-item active">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog Yazıları</span>
+                    </a>
+                    <a href="/admin/blog-edit.html" class="nav-item">
+                        <i class="fas fa-plus"></i>
+                        <span>Yeni Yazı</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Ayarlar</div>
+                    <a href="/admin/settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Site Ayarları</span>
+                    </a>
+                    <a href="/admin/seo.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>SEO Ayarları</span>
+                    </a>
+                    <a href="/admin/smtp.html" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SMTP Ayarları</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role">Yönetici</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Blog Yazıları</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="/admin/blog-edit.html" class="btn btn-primary" style="padding: 8px 16px;">
+                        <i class="fas fa-plus"></i> Yeni Yazı
+                    </a>
+                    <button class="topbar-btn" id="logout-btn" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="alert-container"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Tüm Yazılar</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Görsel</th>
+                                        <th>Başlık</th>
+                                        <th>Durum</th>
+                                        <th>Tarih</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="posts-table">
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted">Yükleniyor...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/admin/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadPosts();
+        });
+
+        async function loadPosts() {
+            try {
+                const response = await fetch('/api/admin/blog');
+                if (!response.ok) throw new Error('Failed to load');
+
+                const posts = await response.json();
+                const tbody = document.getElementById('posts-table');
+
+                if (posts.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                <div style="padding: 40px;">
+                                    <i class="fas fa-newspaper fa-3x" style="margin-bottom: 15px; opacity: 0.5;"></i>
+                                    <p>Henüz blog yazısı yok</p>
+                                    <a href="/admin/blog-edit.html" class="btn btn-primary" style="margin-top: 15px;">
+                                        <i class="fas fa-plus"></i> İlk Yazıyı Ekle
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = posts.map(post => `
+                    <tr>
+                        <td>
+                            <img src="${post.featured_image || '/images/blog-default.jpg'}" 
+                                 alt="${post.title}" 
+                                 style="width: 60px; height: 40px; object-fit: cover; border-radius: 4px;">
+                        </td>
+                        <td>
+                            <strong>${post.title}</strong>
+                            <br><small class="text-muted">${post.slug}</small>
+                        </td>
+                        <td>
+                            <span class="status-badge ${post.status === 'published' ? 'status-published' : 'status-draft'}">
+                                ${post.status === 'published' ? 'Yayında' : 'Taslak'}
+                            </span>
+                        </td>
+                        <td>${formatDate(post.created_at)}</td>
+                        <td class="table-actions">
+                            <a href="/admin/blog-edit.html?id=${post.id}" class="table-btn table-btn-edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="/blog-detail.html?slug=${post.slug}" target="_blank" class="table-btn" style="background: #6C757D; color: white;">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button class="table-btn table-btn-delete" onclick="deletePost(${post.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                showAlert('error', 'Yazılar yüklenirken hata oluştu');
+            }
+        }
+
+        async function deletePost(id) {
+            if (!confirmDelete('Bu yazıyı silmek istediğinizden emin misiniz?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/blog/${id}`, { method: 'DELETE' });
+                if (!response.ok) throw new Error('Failed to delete');
+
+                showAlert('success', 'Yazı silindi');
+                loadPosts();
+            } catch (error) {
+                showAlert('error', 'Silme hatası');
+            }
+        }
+    </script>
+</body>
+
+</html>
